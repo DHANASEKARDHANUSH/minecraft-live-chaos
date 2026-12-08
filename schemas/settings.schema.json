@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minecraft-live-chaos.dev/schemas/v1/settings.schema.json",
+  "title": "Bridge and connector settings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["configVersion", "websocket", "platforms"],
+  "properties": {
+    "configVersion": {"const": 1},
+    "websocket": {
+      "type": "object", "additionalProperties": false,
+      "required": ["host", "port", "path", "maxMessageBytes"],
+      "properties": {
+        "host": {"const": "127.0.0.1"},
+        "port": {"type": "integer", "minimum": 1024, "maximum": 65535},
+        "path": {"const": "/minecraft-live-chaos/v1"},
+        "maxMessageBytes": {"type": "integer", "minimum": 1024, "maximum": 1048576}
+      }
+    },
+    "platforms": {
+      "type": "object", "additionalProperties": false,
+      "required": ["youtube"],
+      "properties": {
+        "youtube": {"type": "object", "additionalProperties": false, "required": ["enabled", "pollIntervalSeconds"], "properties": {"enabled": {"type": "boolean"}, "pollIntervalSeconds": {"type": "integer", "minimum": 5, "maximum": 60}}}
+      }
+    }
+  }
+}
+

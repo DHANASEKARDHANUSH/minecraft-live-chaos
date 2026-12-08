@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minecraft-live-chaos.dev/schemas/v1/action-request.schema.json",
+  "title": "Validated action request",
+  "description": "Python-to-Fabric request. Action types are deliberately an allowlist, not arbitrary commands.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocolVersion", "type", "requestId", "eventId", "createdAt", "action"],
+  "properties": {
+    "protocolVersion": {"const": 1},
+    "type": {"const": "action.request"},
+    "requestId": {"type": "string", "format": "uuid"},
+    "eventId": {"type": "string", "format": "uuid"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "action": {"$ref": "#/$defs/action"}
+  },
+  "$defs": {
+    "action": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "parameters"],
+          "properties": {
+            "type": {"const": "spawn_entity"},
+            "parameters": {
+              "type": "object", "additionalProperties": false,
+              "required": ["entityId", "count", "target"],
+              "properties": {
+                "entityId": {"$ref": "#/$defs/resourceId"},
+                "count": {"type": "integer", "minimum": 1, "maximum": 5},
+                "target": {"$ref": "#/$defs/target"}
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "parameters"],
+          "properties": {
+            "type": {"const": "give_item"},
+            "parameters": {
+              "type": "object", "additionalProperties": false,
+              "required": ["itemId", "count", "target"],
+              "properties": {
+                "itemId": {"$ref": "#/$defs/resourceId"},
+                "count": {"type": "integer", "minimum": 1, "maximum": 64},
+                "target": {"$ref": "#/$defs/target"}
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "parameters"],
+          "properties": {
+            "type": {"const": "apply_effect"},
+            "parameters": {
+              "type": "object", "additionalProperties": false,
+              "required": ["effectId", "durationTicks", "amplifier", "target"],
+              "properties": {
+                "effectId": {"$ref": "#/$defs/resourceId"},
+                "durationTicks": {"type": "integer", "minimum": 20, "maximum": 72000},
+                "amplifier": {"type": "integer", "minimum": 0, "maximum": 4},
+                "target": {"$ref": "#/$defs/target"}
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "parameters"],
+          "properties": {
+            "type": {"const": "send_message"},
+            "parameters": {
+              "type": "object", "additionalProperties": false,
+              "required": ["text"],
+              "properties": {"text": {"type": "string", "minLength": 1, "maxLength": 256}}
+            }
+          }
+        }
+      ]
+    },
+    "resourceId": {"type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$", "maxLength": 128},
+    "target": {"enum": ["nearest_player", "all_players"]}
+  }
+}
+

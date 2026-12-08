@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minecraft-live-chaos-backend"
+version = "0.2.0"
+description = "Async event processing backend for the Minecraft Live Chaos Fabric mod"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "pydantic>=2.10,<3",
+    "uvicorn>=0.34,<1",
+    "websockets>=17,<18",
+    "google-api-python-client>=2.160,<3",
+    "google-auth-oauthlib>=1.2,<2",
+    "grpcio>=1.70,<2",
+    "protobuf>=7.35.1,<8",
+    "keyring>=25.6,<26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.28,<1",
+    "pytest>=8.3,<10",
+    "pytest-asyncio>=1,<2",
+    "grpcio-tools>=1.70,<2",
+]
+
+[project.scripts]
+mlc-backend = "mlc_backend.cli:main"
+mlc-mock-events = "mlc_backend.mock_generator:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["mlc_backend*", "app*"]
+
+[tool.setuptools.package-data]
+"app.adapters.youtube" = ["proto/*.proto"]
+"mlc_backend" = ["defaults/*.json"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+

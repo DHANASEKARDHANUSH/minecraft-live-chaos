@@ -1,0 +1,23 @@
+{
+  "configVersion": 1,
+  "rules": [
+    {
+      "id": "youtube-zombie-chat-command",
+      "enabled": true,
+      "when": {
+        "platform": "youtube",
+        "eventType": "chat.message",
+        "command": "!zombie"
+      },
+      "action": {
+        "type": "spawn_entity",
+        "parameters": {
+          "entityId": "minecraft:zombie",
+          "count": 1,
+          "target": "nearest_player"
+        }
+      }
+    }
+  ]
+}
+

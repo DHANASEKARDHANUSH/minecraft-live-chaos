@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minecraft-live-chaos.dev/schemas/v1/action-ack.schema.json",
+  "title": "Action acknowledgement",
+  "description": "Fabric-to-Python result for an action request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocolVersion", "type", "requestId", "status", "acknowledgedAt"],
+  "properties": {
+    "protocolVersion": {"const": 1},
+    "type": {"const": "action.ack"},
+    "requestId": {"type": "string", "format": "uuid"},
+    "status": {"enum": ["accepted", "rejected", "completed", "failed"]},
+    "acknowledgedAt": {"type": "string", "format": "date-time"},
+    "reasonCode": {"type": "string", "pattern": "^[a-z0-9_.-]+$", "maxLength": 64},
+    "message": {"type": "string", "maxLength": 256}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"enum": ["rejected", "failed"]}}}, "then": {"required": ["reasonCode"]}}
+  ]
+}
+

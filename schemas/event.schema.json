@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minecraft-live-chaos.dev/schemas/v1/event.schema.json",
+  "title": "Normalized livestream event",
+  "description": "Platform-neutral event produced by a platform adapter; internal to the Python bridge.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocolVersion", "eventId", "platform", "eventType", "occurredAt", "actor"],
+  "properties": {
+    "protocolVersion": {"const": 1},
+    "eventId": {"type": "string", "format": "uuid"},
+    "platform": {"enum": ["youtube", "twitch"]},
+    "eventType": {"enum": ["chat.message", "membership.new", "membership.gifting", "membership.gift_received", "membership.milestone", "donation.new", "donation.super_sticker", "subscription.new"]},
+    "occurredAt": {"type": "string", "format": "date-time"},
+    "actor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["platformUserId", "displayName"],
+      "properties": {
+        "platformUserId": {"type": "string", "minLength": 1, "maxLength": 256},
+        "displayName": {"type": "string", "minLength": 1, "maxLength": 128}
+      }
+    },
+    "message": {"type": "string", "maxLength": 2000},
+    "command": {"type": "string", "maxLength": 64},
+    "value": {"type": "number", "minimum": 0},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "metadata": {"type": "object", "additionalProperties": true}
+  }
+}
+

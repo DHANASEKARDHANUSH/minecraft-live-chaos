@@ -1,0 +1,13 @@
+{
+  "configVersion": 1,
+  "websocket": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "path": "/minecraft-live-chaos/v1",
+    "maxMessageBytes": 65536
+  },
+  "platforms": {
+    "youtube": {"enabled": false, "pollIntervalSeconds": 60}
+  }
+}
+

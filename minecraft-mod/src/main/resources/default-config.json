@@ -1,0 +1,29 @@
+{
+  "autoStart": true,
+  "port": 8765,
+  "maxMessageBytes": 16384,
+  "maxActionsPerMinute": 12,
+  "maxMobsPerRequest": 3,
+  "maxExplosionRadius": 2.0,
+  "maxPotionDurationTicks": 1200,
+  "maxPotionAmplifier": 1,
+  "allowKillPlayer": false,
+  "allowExplosion": false,
+  "allowLightning": false,
+  "allowPrimedTnt": false,
+  "allowDestructiveMobs": false,
+  "tntFuseTicks": 20,
+  "temporaryMobLifetimeTicks": 200,
+  "mobSpawnDistance": 3.0,
+  "jumpVerticalVelocity": 1.5,
+  "respawnSearchRadius": 10,
+  "allowedMobEntities": [
+    "minecraft:zombie",
+    "minecraft:creeper",
+    "minecraft:skeleton",
+    "minecraft:wither",
+    "minecraft:ender_dragon"
+  ],
+  "pairingToken": ""
+}
+

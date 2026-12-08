@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minecraft-live-chaos.dev/schemas/v1/rules.schema.json",
+  "title": "Event-to-action rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["configVersion", "rules"],
+  "properties": {
+    "configVersion": {"const": 1},
+    "rules": {
+      "type": "array", "items": {"$ref": "#/$defs/rule"}
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "enabled", "when", "action"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"},
+        "enabled": {"type": "boolean"},
+        "when": {
+          "type": "object", "additionalProperties": false,
+          "required": ["platform", "eventType"],
+          "properties": {
+            "platform": {"const": "youtube"},
+            "eventType": {"enum": ["chat.message", "membership.new", "membership.gifting", "membership.gift_received", "membership.milestone", "donation.new", "donation.super_sticker"]},
+            "command": {"type": "string", "maxLength": 64}
+          }
+        },
+        "action": {"$ref": "#/$defs/action"}
+      }
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "parameters"],
+          "properties": {"type": {"const": "spawn_entity"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["entityId", "count", "target"], "properties": {"entityId": {"$ref": "#/$defs/resourceId"}, "count": {"type": "integer", "minimum": 1, "maximum": 5}, "target": {"$ref": "#/$defs/target"}}}}
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "parameters"],
+          "properties": {"type": {"const": "give_item"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["itemId", "count", "target"], "properties": {"itemId": {"$ref": "#/$defs/resourceId"}, "count": {"type": "integer", "minimum": 1, "maximum": 64}, "target": {"$ref": "#/$defs/target"}}}}
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "parameters"],
+          "properties": {"type": {"const": "apply_effect"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["effectId", "durationTicks", "amplifier", "target"], "properties": {"effectId": {"$ref": "#/$defs/resourceId"}, "durationTicks": {"type": "integer", "minimum": 20, "maximum": 72000}, "amplifier": {"type": "integer", "minimum": 0, "maximum": 4}, "target": {"$ref": "#/$defs/target"}}}}
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "parameters"],
+          "properties": {"type": {"const": "send_message"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"type": "string", "minLength": 1, "maxLength": 256}}}}
+        }
+      ]
+    },
+    "resourceId": {"type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$", "maxLength": 128},
+    "target": {"enum": ["nearest_player", "all_players"]}
+  }
+}
+

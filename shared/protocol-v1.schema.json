@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minecraft-live-chaos.dev/protocol/v1/action-request.schema.json",
+  "title": "Minecraft Live Chaos Fabric wire request v1",
+  "description": "Matches the current Fabric listener contract. The local WebSocket transport requires the configured pairing token in an Authorization bearer header.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocolVersion", "type", "requestId", "createdAt", "action"],
+  "properties": {
+    "protocolVersion": {"const": 1},
+    "type": {"const": "action.request"},
+    "requestId": {"type": "string", "format": "uuid"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "action": {
+      "oneOf": [
+        {"$ref": "#/$defs/spawnMob"},
+        {"$ref": "#/$defs/spawnTemporaryMob"},
+        {"$ref": "#/$defs/primedTnt"},
+        {"$ref": "#/$defs/jumpPlayer"},
+        {"$ref": "#/$defs/killPlayer"},
+        {"$ref": "#/$defs/explosion"},
+        {"$ref": "#/$defs/potionEffect"},
+        {"$ref": "#/$defs/lightning"}
+      ]
+    }
+  },
+  "$defs": {
+    "player": {"type": "string", "pattern": "^[A-Za-z0-9_]{1,16}$"},
+    "identifier": {"type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$", "maxLength": 128},
+    "action": {"type": "object", "required": ["type", "parameters"]},
+    "spawnMob": {
+      "allOf": [{"$ref": "#/$defs/action"}],
+      "properties": {"type": {"const": "SPAWN_MOB"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["player", "entityId", "count"], "properties": {"player": {"$ref": "#/$defs/player"}, "entityId": {"$ref": "#/$defs/identifier"}, "count": {"type": "integer", "minimum": 1, "maximum": 10}}}}
+    },
+    "spawnTemporaryMob": {
+      "allOf": [{"$ref": "#/$defs/action"}],
+      "properties": {"type": {"const": "SPAWN_TEMPORARY_MOB"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["player", "entityId"], "properties": {"player": {"$ref": "#/$defs/player"}, "entityId": {"$ref": "#/$defs/identifier"}}}}
+    },
+    "primedTnt": {
+      "allOf": [{"$ref": "#/$defs/action"}],
+      "properties": {"type": {"const": "PRIMED_TNT"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["player"], "properties": {"player": {"$ref": "#/$defs/player"}}}}
+    },
+    "jumpPlayer": {
+      "allOf": [{"$ref": "#/$defs/action"}],
+      "properties": {"type": {"const": "JUMP_PLAYER"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["player"], "properties": {"player": {"$ref": "#/$defs/player"}}}}
+    },
+    "killPlayer": {
+      "allOf": [{"$ref": "#/$defs/action"}],
+      "properties": {"type": {"const": "KILL_PLAYER"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["player"], "properties": {"player": {"$ref": "#/$defs/player"}}}}
+    },
+    "explosion": {
+      "allOf": [{"$ref": "#/$defs/action"}],
+      "properties": {"type": {"const": "EXPLOSION"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["player", "radius"], "properties": {"player": {"$ref": "#/$defs/player"}, "radius": {"type": "number", "minimum": 0.5, "maximum": 4}}}}
+    },
+    "potionEffect": {
+      "allOf": [{"$ref": "#/$defs/action"}],
+      "properties": {"type": {"const": "POTION_EFFECT"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["player", "effectId", "durationTicks", "amplifier"], "properties": {"player": {"$ref": "#/$defs/player"}, "effectId": {"$ref": "#/$defs/identifier"}, "durationTicks": {"type": "integer", "minimum": 20, "maximum": 12000}, "amplifier": {"type": "integer", "minimum": 0, "maximum": 4}}}}
+    },
+    "lightning": {
+      "allOf": [{"$ref": "#/$defs/action"}],
+      "properties": {"type": {"const": "LIGHTNING"}, "parameters": {"type": "object", "additionalProperties": false, "required": ["player"], "properties": {"player": {"$ref": "#/$defs/player"}}}}
+    }
+  }
+}
+

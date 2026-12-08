@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "minecraft_live_chaos",
+  "version": "${version}",
+  "name": "Minecraft Live Chaos",
+  "description": "A foundation for connecting livestream events to Minecraft gameplay.",
+  "authors": ["Minecraft Live Chaos contributors"],
+  "contact": {
+    "sources": "https://github.com/DHANASEKARDHANUSH/minecraft-live-chaos"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.minecraftlivechaos.MinecraftLiveChaos"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
+

@@ -1,0 +1,21 @@
+{
+  "rules": [
+    {"id":"youtube-chat-tnt","platform":"youtube","event_type":"chat.message","command":"tnt","action":{"type":"PRIMED_TNT","parameters":{"player":"{target_player}"}}},
+    {"id":"youtube-chat-zombie","platform":"youtube","event_type":"chat.message","command":"zombie","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:zombie"}}},
+    {"id":"youtube-chat-creeper","platform":"youtube","event_type":"chat.message","command":"creeper","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:creeper"}}},
+    {"id":"youtube-chat-skeleton","platform":"youtube","event_type":"chat.message","command":"skeleton","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:skeleton"}}},
+    {"id":"youtube-chat-wither","platform":"youtube","event_type":"chat.message","command":"wither","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:wither"}}},
+    {"id":"youtube-chat-dragon","platform":"youtube","event_type":"chat.message","command":"dragon","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:ender_dragon"}}},
+    {"id":"youtube-chat-jump","platform":"youtube","event_type":"chat.message","command":"jump","action":{"type":"JUMP_PLAYER","parameters":{"player":"{target_player}"}}},
+    {"id":"twitch-chat-tnt","platform":"twitch","event_type":"chat.message","command":"tnt","action":{"type":"PRIMED_TNT","parameters":{"player":"{target_player}"}}},
+    {"id":"twitch-chat-zombie","platform":"twitch","event_type":"chat.message","command":"zombie","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:zombie"}}},
+    {"id":"twitch-chat-creeper","platform":"twitch","event_type":"chat.message","command":"creeper","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:creeper"}}},
+    {"id":"twitch-chat-skeleton","platform":"twitch","event_type":"chat.message","command":"skeleton","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:skeleton"}}},
+    {"id":"twitch-chat-wither","platform":"twitch","event_type":"chat.message","command":"wither","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:wither"}}},
+    {"id":"twitch-chat-dragon","platform":"twitch","event_type":"chat.message","command":"dragon","action":{"type":"SPAWN_TEMPORARY_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:ender_dragon"}}},
+    {"id":"twitch-chat-jump","platform":"twitch","event_type":"chat.message","command":"jump","action":{"type":"JUMP_PLAYER","parameters":{"player":"{target_player}"}}},
+    {"id":"twitch-subscription-kill","platform":"twitch","event_type":"subscription.new","action":{"type":"KILL_PLAYER","parameters":{"player":"{target_player}"}}},
+    {"id":"youtube-super-chat","platform":"youtube","event_type":"donation.new","priority":50,"action":{"type":"SPAWN_MOB","parameters":{"player":"{target_player}","entityId":"minecraft:pig","count":2}}},
+    {"id":"youtube-membership","platform":"youtube","event_type":"membership.new","priority":40,"action":{"type":"POTION_EFFECT","parameters":{"player":"{target_player}","effectId":"minecraft:speed","durationTicks":200,"amplifier":0}}}
+  ]
+}
